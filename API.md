@@ -318,8 +318,145 @@ Super Admin success response:
     "message":"Organization created.",
     "_hidden_data":{"user":{
         "auth_token":"to7im.kS.66mbjIIL4UO.7l1fQlEN9moq8NhLm93DgMNd3OFouUxLVmtxATf/0jq","
-        email":"anotheeeeewwdadsaassawwwradmin@daedalus-project.io"
+        email":"otheruser@daedalus-project.io"
         },
     },
+}
+```
+
+#### /showmyregisteredusers
+
+Admin users are able to show its registerd new users, new users can be registered as admin users.
+
+After register a new user, an e-mauil is sent to that user.
+
+**/showmyregisteredusers** requires only the auth data.
+
+**Responses**
+
+Failed (Not an admin user):
+```json
+{
+    "status":"Failed",
+    "message":"You are not an admin user."
+    "data":{
+        "imadmin":0
+    }
+}
+```
+
+Success response:
+```json
+{
+    "status":"Success",
+    "registered_users":{
+        "otheradmin@daedalus-project.io":{
+            "data":{
+                "user":
+                {
+                    "active":0,
+                    "surname":"Admin",
+                    "email":"otheradmin@daedalus-project.io",
+                    "name":"Other","
+                    is_admin":1
+                }
+            }
+        }
+    }
+}
+```
+
+Super Admin success response:
+```json
+{
+    "status":"Success",
+    "registered_users":{
+        "othernotanadmin@daedalus-project.io":{
+            "data":{
+                "user":{
+                    "surname":"Not Admin",
+                    "is_admin":0,
+                    "active":0,
+                    "name":"Other",
+                    "email":"othernotanadmin@daedalus-project.io"
+                }
+            },
+            "_hidden_data":{
+                "user":{
+                    "id":6,
+                    "auth_token":"ujzv0REVDN/EHfAPWxwxzGenDFqTh3Pgnv3KWKhRvDLKgoWuPbLIItUrvwVrdNvY"
+                }
+            }
+        },
+        "anotheradmin@daedalus-project.io":{
+            "data":{
+                "user":{
+                    "email":"anotheradmin@daedalus-project.io",
+                    "is_admin":1,
+                    "active":0,
+                    "name":"Another",
+                    "surname":"Admin"
+                }
+            },
+            "_hidden_data":{
+                "user":{
+                    "id":8,
+                    "auth_token":"ftji/HR7ACgSNzqWYs/LHvWwFkM3SFpl673sjMieDh6MouypYgCKz6a8sbqDoI20"
+                }
+            }
+        }
+    }
+}
+```
+
+#### /confirmregistration
+
+New users confirm its registration using this endpoint.
+
+Request auth has to contain an auth token (sended by email) and it's new password. Password has to be logner than 12 characters and must contain upper and lowerr letters and simbols to be accepted.
+
+After confirm registration, auth user is changed.
+
+Example request:
+```json
+{
+    "auth": {
+        "auth_token":"gqYyhZWMffFm9WK6q/2376cqSoRxOS9EdUBrQnPpUnVB0/Fb/3t1cQXPfIr.X5_",
+        "password":"this_is_a_correct_password",
+    },
+}
+```
+
+**Responses**
+
+Failed (invalid auth token):
+```json
+{
+    "status":"Failed",
+    "message":"Invalid Auth Token.",
+}
+```
+
+Failed (auth token is valid but password is not provided):
+```json
+{
+    "status":"Failed",
+    "message":"Valid Auth Token found, enter your new password.",
+}
+```
+
+Failed (auth token is valid but password is not strong enough):
+```json
+{
+    "status":"Failed",
+    "message":"Password is invalid.",
+}
+```
+
+Success response:
+```json
+{
+    "status":"Success",
+    "message":"Account activated.",
 }
 ```
