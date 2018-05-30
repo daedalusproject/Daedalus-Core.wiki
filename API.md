@@ -47,6 +47,14 @@ Let's review the API endpoints.
 Users are able to login into **Daedalus-Core** using this endpoint:
 
 **/login** only requires the auth data:
+```json
+{
+    "auth": {
+        "email":"admin@daedalus-project.io",
+        "password":"this_is_a_correct_password",
+    },
+}
+```
 
 Example request
 ```bash
@@ -109,7 +117,14 @@ Superadmin success response:
 Returns if authenticated user is an admin.
 
 **/imadmin** only requires the auth data:
-
+```json
+{
+    "auth": {
+        "email":"admin@daedalus-project.io",
+        "password":"this_is_a_correct_password",
+    },
+}
+```
 Example request
 ```bash
 curl --header "Content-Type: application/json" --request POST --data '{"auth": {"email":"admin@daedalus-project.io","password":"this_is_a_correct_password"}}' https://api.daedalus-project.io/imadmin
@@ -151,5 +166,92 @@ Super Admin sucess response:
             "id":1
         }
     }    
+}
+```
+
+#### /createorganization 
+
+Admin users are able to create corganizations
+
+**/createorganization** requires the auth data and organization_data.
+
+*organization_data* only contains a the organization name so far.
+```json
+{
+    "auth": {
+        "email":"admin@daedalus-project.io",
+        "password":"this_is_a_correct_password",
+    },
+    "organization_data": {
+        "name":"My Organization",
+    }
+}
+```
+
+Example request
+```bash
+curl --header "Content-Type: application/json" --request POST --data '{"auth": {"email":"admin@daedalus-project.io","password":"this_is_a_correct_password"},{"organization_data": {"name":"My Organization"}}' https://api.daedalus-project.io/createorganization
+```
+
+**Responses**
+
+Failed (Non admin user creting an organization):
+```json
+{
+    "status":"Failed",
+    "message":"You are not an admin user."
+    "data":{
+        "imadmin":0
+    }
+}
+```
+
+Failed (organization data not attached):
+```json
+{
+    "status":"Failed",
+    "message":"Invalid organization data.",
+}
+```
+
+Success response:
+```json
+{
+    "status":"Success",
+    "message":"Organization created.",
+}
+```
+
+Super Admin success response:
+```json
+{
+    "status":"Success",
+    "message":"Organization created.",
+    "_hidden_data":{
+        "organization_id":6,
+        "organization_group_role_id":6,
+        "user_organization_id":5,
+        "organization_group_id":6
+    },
+}
+```
+
+#### /registernewuser
+
+Admin users are able to register new users, new users can be registered as admin users.
+
+**/createorganization** requires the auth data and new user data.
+
+```json
+{
+    "auth": {
+        "email":"admin@daedalus-project.io",
+        "password":"this_is_a_correct_password",
+    },
+    "new_user_data": {
+        "name":"New",
+        "surname":"User",
+        "email":"newuser@example.com",
+    }
 }
 ```
