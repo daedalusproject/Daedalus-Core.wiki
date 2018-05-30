@@ -42,6 +42,13 @@ Let's review the API endpoints.
 
 ## Endpoints
 
+* [/login](https://github.com/daedalusproject/Daedalus-Core/wiki/API#login)
+* [/imadmin](https://github.com/daedalusproject/Daedalus-Core/wiki/API#imadmin)
+* [/createorganization](https://github.com/daedalusproject/Daedalus-Core/wiki/API#createorganization)
+* [/registernewuser](https://github.com/daedalusproject/Daedalus-Core/wiki/API#registernewuser)
+* [/showmyregisteredusers](https://github.com/daedalusproject/Daedalus-Core/wiki/API#showmyregisteredusers)
+* [/confirmregistration](https://github.com/daedalusproject/Daedalus-Core/wiki/API#confirmregistration)
+
 #### /login
 
 Users are able to login into **Daedalus-Core** using this endpoint:
