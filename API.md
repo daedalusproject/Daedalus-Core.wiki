@@ -240,7 +240,7 @@ Super Admin success response:
 
 Admin users are able to register new users, new users can be registered as admin users.
 
-**/createorganization** requires the auth data and new user data.
+**/registernewuser** requires the auth data and new user data.
 
 ```json
 {
@@ -253,5 +253,73 @@ Admin users are able to register new users, new users can be registered as admin
         "surname":"User",
         "email":"newuser@example.com",
     }
+}
+```
+
+If one of the data fields is not sent with the request data API will send a failed message.
+
+**Responses**
+
+Failed (Non admin user creting an organization):
+```json
+{
+    "status":"Failed",
+    "message":"You are not an admin user."
+    "data":{
+        "imadmin":0
+    }
+}
+```
+
+Failed (user data not attached):
+```json
+{
+    "status":"Failed",
+    "message":"Invalid user data.",
+}
+```
+
+Failed (user e-mail not attached):
+```json
+{
+    "status":"Failed",
+    "message":"No email supplied.",
+}
+```
+
+Failed (invalid user e-mail):
+```json
+{
+    "status":"Failed",
+    "message":"Provided e-mail is invalid.",
+}
+```
+
+Failed (user is already registered):
+```json
+{
+    "status":"Failed",
+    "message":"There already exists a user using this e-mail.",
+}
+```
+
+Success response:
+```json
+{
+    "status":"Success",
+    "message":"User has been registered.",
+}
+```
+
+Super Admin success response:
+```json
+{
+    "status":"Success",
+    "message":"Organization created.",
+    "_hidden_data":{"user":{
+        "auth_token":"to7im.kS.66mbjIIL4UO.7l1fQlEN9moq8NhLm93DgMNd3OFouUxLVmtxATf/0jq","
+        email":"anotheeeeewwdadsaassawwwradmin@daedalus-project.io"
+        },
+    },
 }
 ```
